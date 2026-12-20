@@ -1,4 +1,39 @@
 {
+    "menu": {
+    "drawerTitle": "Baafata",
+    "openMenu": "Baafata bani",
+    "closeMenu": "Baafata cufi",
+    "services": {
+      "title": "Tajaajila keenya ilaalaa",
+      "general": "Yaala Ilkaanii Waliigalaa",
+      "cleaning": "Qulqulleessuu Ilkaanii",
+      "whitening": "Adaduu Ilkaanii",
+      "implants": "Dhaabbii Ilkaanii",
+      "ortho": "Biraasii fi Ortodoontiksii",
+      "rootCanal": "Yaala Fiixee Ilkaanii",
+      "crowns": "Gonfoo fi Riqicha Ilkaanii",
+      "cosmetic": "Yaala Ilkaanii Miidhagsaa",
+      "pediatric": "Yaala Ilkaanii Daa'immanii",
+      "extraction": "Ilkaan Baasuu",
+      "gum": "Yaala Damee Ilkaanii",
+      "emergency": "Kunuunsa Ariifachiisaa",
+      "cardEyebrow": "Beellama Qabadhu",
+      "cardTitle": "Kolfaan fayya qabeessi kee as jalqaba"
+    },
+    "about": {
+      "title": "Nu Beekaa",
+      "where": "Eessa jirra",
+      "whereDesc": "Kiliinikii fi sa'aatii hojii keenya argadhu",
+      "done": "Waan hojjenne",
+      "doneDesc": "Bu'aawwan, dhiheenyaa fi milkaa'ina keenya",
+      "how": "Akkamitti hojjenna",
+      "howDesc": "Adeemsa kunuunsa keenyaa tarkaanfii tarkaanfiidhaan",
+      "staff": "Hojjettoonni keenya eenyu",
+      "staffDesc": "Hakiimoota ilkaanii fi gareen kunuunsaa keenya beekaa",
+      "cardEyebrow": "Gareen keenya",
+      "cardTitle": "Harka kunuunsaa kolfa hunda duubatti"
+    }
+  },
   "nav": {
     "home": "Mana",
     "about": "Waa Keenya",

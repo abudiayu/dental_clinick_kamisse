@@ -3,6 +3,7 @@ import {
   ArrowUpRight, Phone, ChevronDown, Menu, X,
   MapPin, Award, ClipboardList, Users, Smile, CalendarCheck,
 } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -10,6 +11,14 @@ import NaveIcons from './navePages/naveIcons/naveIcons.js'
 import LanguageDropdown from './languages/LanguageDropdown'
 
 type MenuKey = 'about' | 'services'
+
+type MenuItem = {
+  label: string
+  anchor: string      // section id to scroll to on the home page
+  to?: string         // if set, go to this page instead of scrolling
+  desc?: string
+  icon?: LucideIcon
+}
 
 export default function Navbar() {
   const navigate = useNavigate()
@@ -26,43 +35,50 @@ export default function Navbar() {
     { label: t('nav.contact'), anchor: 'contact'                    },
   ]
 
-  // Content of the two dropdowns.
-  // Each item scrolls to its `anchor` (an element id). Change to a route if you have separate pages.
-  const menus = {
+  // Content of the two dropdowns (all text comes from the locale files)
+  const menus: Record<
+    MenuKey,
+    {
+      title: string
+      items: MenuItem[]
+      card: { eyebrow: string; title: string; cta: string; icon: LucideIcon }
+    }
+  > = {
     services: {
-      title: t('menu.services.title', { defaultValue: 'Explore our services' }),
+      title: t('menu.services.title'),
       items: [
-        { label: t('menu.services.general',    { defaultValue: 'General Dentistry' }),     anchor: 'services' },
-        { label: t('menu.services.cleaning',   { defaultValue: 'Teeth Cleaning' }),        anchor: 'services' },
-        { label: t('menu.services.whitening',  { defaultValue: 'Teeth Whitening' }),       anchor: 'services' },
-        { label: t('menu.services.implants',   { defaultValue: 'Dental Implants' }),       anchor: 'services' },
-        { label: t('menu.services.ortho',      { defaultValue: 'Braces & Orthodontics' }), anchor: 'services' },
-        { label: t('menu.services.rootCanal',  { defaultValue: 'Root Canal Treatment' }),  anchor: 'services' },
-        { label: t('menu.services.crowns',     { defaultValue: 'Crowns & Bridges' }),      anchor: 'services' },
-        { label: t('menu.services.cosmetic',   { defaultValue: 'Cosmetic Dentistry' }),    anchor: 'services' },
-        { label: t('menu.services.pediatric',  { defaultValue: 'Children’s Dentistry' }),  anchor: 'services' },
-        { label: t('menu.services.extraction', { defaultValue: 'Tooth Extraction' }),      anchor: 'services' },
-        { label: t('menu.services.gum',        { defaultValue: 'Gum Treatment' }),         anchor: 'services' },
-        { label: t('menu.services.emergency',  { defaultValue: 'Emergency Care' }),        anchor: 'services' },
+        { label: t('menu.services.general'),    anchor: 'services' },
+        { label: t('menu.services.cleaning'),   anchor: 'services' },
+        { label: t('menu.services.whitening'),  anchor: 'services' },
+        { label: t('menu.services.implants'),   anchor: 'services' },
+        { label: t('menu.services.ortho'),      anchor: 'services' },
+        { label: t('menu.services.rootCanal'),  anchor: 'services' },
+        { label: t('menu.services.crowns'),     anchor: 'services' },
+        { label: t('menu.services.cosmetic'),   anchor: 'services' },
+        { label: t('menu.services.pediatric'),  anchor: 'services' },
+        { label: t('menu.services.extraction'), anchor: 'services' },
+        { label: t('menu.services.gum'),        anchor: 'services' },
+        { label: t('menu.services.emergency'),  anchor: 'services' },
       ],
       card: {
-        eyebrow: t('menu.services.cardEyebrow', { defaultValue: 'Book a visit' }),
-        title:   t('menu.services.cardTitle',   { defaultValue: 'Your healthiest smile starts here' }),
+        eyebrow: t('menu.services.cardEyebrow'),
+        title:   t('menu.services.cardTitle'),
         cta:     t('nav.bookNow'),
         icon:    CalendarCheck,
       },
     },
     about: {
-      title: t('menu.about.title', { defaultValue: 'Get to know us' }),
+      title: t('menu.about.title'),
       items: [
-        { label: t('menu.about.where', { defaultValue: 'Where we are' }),     desc: t('menu.about.whereDesc', { defaultValue: 'Find our clinic and opening hours' }),   anchor: 'about', icon: MapPin },
-        { label: t('menu.about.done',  { defaultValue: 'What we’ve done' }),   desc: t('menu.about.doneDesc',  { defaultValue: 'Our results, cases and milestones' }),  anchor: 'about', icon: Award },
-        { label: t('menu.about.how',   { defaultValue: 'How we work' }),       desc: t('menu.about.howDesc',   { defaultValue: 'Our step-by-step care process' }),      anchor: 'about', icon: ClipboardList },
-        { label: t('menu.about.staff', { defaultValue: 'Who our staff are' }), desc: t('menu.about.staffDesc', { defaultValue: 'Meet our dentists and care team' }),   anchor: 'about', icon: Users },
+        // "Where we are" opens the /location page
+        { label: t('menu.about.where'), desc: t('menu.about.whereDesc'), anchor: 'about', to: '/location', icon: MapPin },
+        { label: t('menu.about.done'),  desc: t('menu.about.doneDesc'),  anchor: 'about', icon: Award },
+        { label: t('menu.about.how'),   desc: t('menu.about.howDesc'),   anchor: 'about', icon: ClipboardList },
+        { label: t('menu.about.staff'), desc: t('menu.about.staffDesc'), anchor: 'about', icon: Users },
       ],
       card: {
-        eyebrow: t('menu.about.cardEyebrow', { defaultValue: 'Our team' }),
-        title:   t('menu.about.cardTitle',   { defaultValue: 'Caring hands behind every smile' }),
+        eyebrow: t('menu.about.cardEyebrow'),
+        title:   t('menu.about.cardTitle'),
         cta:     t('nav.bookNow'),
         icon:    Smile,
       },
@@ -114,16 +130,26 @@ export default function Navbar() {
     }
   }
 
-  function handleDesktopItem(anchor: string) {
-    setActiveMenu(null)
-    scrollTo(anchor)
+  // Go to a page (if `to` is given) or scroll to a section
+  function go(anchor: string, to?: string) {
+    if (to) {
+      navigate(to)
+      window.scrollTo({ top: 0 })
+    } else {
+      scrollTo(anchor)
+    }
   }
 
-  function handleMobileNav(anchor: string) {
+  function handleDesktopItem(anchor: string, to?: string) {
+    setActiveMenu(null)
+    go(anchor, to)
+  }
+
+  function handleMobileNav(anchor: string, to?: string) {
     setMenuOpen(false)
     setMobileExpanded(null)
     // small delay so the body scroll lock is released before scrolling
-    setTimeout(() => scrollTo(anchor), 150)
+    setTimeout(() => go(anchor, to), 150)
   }
 
   function handleMobileBook() {
@@ -158,6 +184,7 @@ export default function Navbar() {
           />
           <a
             href="tel:+251913909509"
+            dir="ltr"
             className="hidden md:flex items-center gap-2 text-white hover:text-white/80 text-base font-semibold transition-colors"
             style={{ textShadow: '0 2px 12px rgba(0,0,0,0.35)' }}
             aria-label="+251 913 909 509"
@@ -218,7 +245,7 @@ export default function Navbar() {
           <motion.button
             whileTap={{ scale: 0.92 }}
             onClick={() => setMenuOpen(true)}
-            aria-label="Open menu"
+            aria-label={t('menu.openMenu')}
             aria-expanded={menuOpen}
             className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-[rgba(30,50,90,0.8)] text-white hover:bg-[rgba(30,50,90,1)] transition-colors cursor-pointer"
           >
@@ -251,8 +278,7 @@ export default function Navbar() {
 
                   <ul className={`grid gap-x-14 gap-y-1 ${activeMenu === 'services' ? 'grid-cols-2' : 'grid-cols-1 max-w-xl'}`}>
                     {current.items.map((item, i) => {
-                      const Icon = (item as { icon?: typeof MapPin }).icon
-                      const desc = (item as { desc?: string }).desc
+                      const Icon = item.icon
                       return (
                         <motion.li
                           key={item.label}
@@ -261,8 +287,8 @@ export default function Navbar() {
                           transition={{ delay: 0.04 * i, duration: 0.25 }}
                         >
                           <button
-                            onClick={() => handleDesktopItem(item.anchor)}
-                            className="group w-full flex items-center gap-4 text-left py-2.5 cursor-pointer"
+                            onClick={() => handleDesktopItem(item.anchor, item.to)}
+                            className="group w-full flex items-center gap-4 text-start py-2.5 cursor-pointer"
                           >
                             {Icon && (
                               <span className="w-12 h-12 shrink-0 rounded-xl bg-white shadow-sm flex items-center justify-center text-[rgb(30,50,90)] group-hover:bg-[rgb(30,50,90)] group-hover:text-white transition-colors duration-300">
@@ -273,9 +299,9 @@ export default function Navbar() {
                               <span className="block text-2xl font-semibold leading-tight transition-all duration-300 group-hover:translate-x-1 group-hover:text-[rgb(30,70,160)]">
                                 {item.label}
                               </span>
-                              {desc && (
+                              {item.desc && (
                                 <span className="block text-sm text-slate-500 mt-0.5 group-hover:translate-x-1 transition-transform duration-300">
-                                  {desc}
+                                  {item.desc}
                                 </span>
                               )}
                             </span>
@@ -343,10 +369,10 @@ export default function Navbar() {
             >
               {/* Drawer header */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
-                <span className="text-lg font-semibold">Menu</span>
+                <span className="text-lg font-semibold">{t('menu.drawerTitle')}</span>
                 <button
                   onClick={() => setMenuOpen(false)}
-                  aria-label="Close menu"
+                  aria-label={t('menu.closeMenu')}
                   className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
@@ -363,7 +389,7 @@ export default function Navbar() {
                           ? setMobileExpanded(mobileExpanded === menu ? null : menu)
                           : handleMobileNav(anchor)
                       }
-                      className="w-full flex items-center justify-between text-left px-3 py-3 rounded-lg text-base hover:bg-white/10 transition-colors cursor-pointer"
+                      className="w-full flex items-center justify-between text-start px-3 py-3 rounded-lg text-base hover:bg-white/10 transition-colors cursor-pointer"
                     >
                       {label}
                       {menu && (
@@ -381,13 +407,13 @@ export default function Navbar() {
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.25 }}
-                          className="overflow-hidden ml-3 border-l border-white/15"
+                          className="overflow-hidden ms-3 border-s border-white/15"
                         >
                           {menus[menu].items.map((item) => (
                             <li key={item.label}>
                               <button
-                                onClick={() => handleMobileNav(item.anchor)}
-                                className="w-full text-left pl-4 pr-3 py-2.5 text-sm text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
+                                onClick={() => handleMobileNav(item.anchor, item.to)}
+                                className="w-full text-start ps-4 pe-3 py-2.5 text-sm text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
                               >
                                 {item.label}
                               </button>
@@ -416,6 +442,7 @@ export default function Navbar() {
               {/* Phone at the bottom */}
               <a
                 href="tel:+251913909509"
+                dir="ltr"
                 className="mt-auto flex items-center gap-2 px-6 py-5 border-t border-white/10 text-white/90 hover:text-white text-sm font-semibold"
               >
                 <Phone className="w-4 h-4" />

@@ -1,4 +1,39 @@
 {
+    "menu": {
+    "drawerTitle": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "services": {
+      "title": "Explore our services",
+      "general": "General Dentistry",
+      "cleaning": "Teeth Cleaning",
+      "whitening": "Teeth Whitening",
+      "implants": "Dental Implants",
+      "ortho": "Braces & Orthodontics",
+      "rootCanal": "Root Canal Treatment",
+      "crowns": "Crowns & Bridges",
+      "cosmetic": "Cosmetic Dentistry",
+      "pediatric": "Children’s Dentistry",
+      "extraction": "Tooth Extraction",
+      "gum": "Gum Treatment",
+      "emergency": "Emergency Care",
+      "cardEyebrow": "Book a visit",
+      "cardTitle": "Your healthiest smile starts here"
+    },
+    "about": {
+      "title": "Get to know us",
+      "where": "Where we are",
+      "whereDesc": "Find our clinic and opening hours",
+      "done": "What we’ve done",
+      "doneDesc": "Our results, cases and milestones",
+      "how": "How we work",
+      "howDesc": "Our step-by-step care process",
+      "staff": "Who our staff are",
+      "staffDesc": "Meet our dentists and care team",
+      "cardEyebrow": "Our team",
+      "cardTitle": "Caring hands behind every smile"
+    }
+  },
   "nav": {
     "home": "Home",
     "about": "About Us",

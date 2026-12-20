@@ -10,7 +10,7 @@ import Auth from './pages/AdminPages/Auth/Auth'
 import { Error } from './Error/Error'
 import ProtectedRoute from './routes/ProtectedRoute'
 import PublicLayout from './layouts/PublicLayout'
-
+import Location from './components/NavbarLists/Location';
 // Footer pages
 import DentalSurgery   from './components/FootersListPage/DentalSurgery'
 import BracesAligner   from './components/FootersListPage/BracesAligner'
@@ -50,6 +50,7 @@ export default function App() {
         <Route path="technology"      element={<Technology />} />
         <Route path="careers"         element={<Careers />} />
         <Route path="teeth-whitening" element={<TeethWhitening />} />
+        <Route path="/location"         element={<Location />} />
       </Route>
 
       {/* ── Auth — no navbar ── */}

@@ -7,6 +7,15 @@ import am from './locales/am.json'
 import ar from './locales/ar.json'
 import om from './locales/om.json'
 
+// Set page direction + lang attribute whenever the language changes (Arabic is RTL)
+const applyDirection = (lng: string) => {
+  const base = (lng || 'en').split('-')[0]
+  document.documentElement.lang = base
+  document.documentElement.dir = base === 'ar' ? 'rtl' : 'ltr'
+}
+
+i18n.on('languageChanged', applyDirection)
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
@@ -29,4 +38,4 @@ i18n
     },
   })
 
-export default i18n;
+export default i18n
