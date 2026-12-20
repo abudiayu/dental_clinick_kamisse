@@ -3,8 +3,9 @@ import HeroBadge from './HeroBadge'
 import BottomLeftCard from './BottomLeftCard'
 import BottomRightCorner from './BottomRightCorner'
 import { useTranslation } from 'react-i18next'
+import BG_IMAGE from '../assets/heroimage/dr.png'
 
-const BG_IMAGE = '/dental home.jfif.jpg'
+// const BG_IMAGE = '../assets/heroimage/dr.png'
 
 export default function Hero() {
   const { t } = useTranslation()
