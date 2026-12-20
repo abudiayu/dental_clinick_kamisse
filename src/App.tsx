@@ -23,6 +23,7 @@ import Technology      from './components/FootersListPage/Technology'
 import Careers         from './components/FootersListPage/Careers'
 import TeethWhitening  from './components/FootersListPage/TeethWhitening'
 import Works from './components/NavbarLists/Works';
+import HowWeWork from './components/NavbarLists/HowWeWork'
 
 function Home() {
   return (
@@ -53,6 +54,7 @@ export default function App() {
         <Route path="teeth-whitening" element={<TeethWhitening />} />
         <Route path="/location"         element={<Location />} />
         <Route path="/works"           element={<Works />} />
+        <Route path="/howwe-work"       element={<HowWeWork />} />
       </Route>
 
       {/* ── Auth — no navbar ── */}

@@ -73,7 +73,7 @@ export default function Navbar() {
         // "Where we are" opens the /location page
         { label: t('menu.about.where'), desc: t('menu.about.whereDesc'), anchor: 'about', to: '/location', icon: MapPin },
         { label: t('menu.about.done'),  desc: t('menu.about.doneDesc'),  anchor: 'about', to: '/works', icon: Award },
-        { label: t('menu.about.how'),   desc: t('menu.about.howDesc'),   anchor: 'about', icon: ClipboardList },
+        { label: t('menu.about.how'),   desc: t('menu.about.howDesc'),   anchor: 'about', to: '/howwe-work', icon: ClipboardList },
         { label: t('menu.about.staff'), desc: t('menu.about.staffDesc'), anchor: 'about', icon: Users },
       ],
       card: {
