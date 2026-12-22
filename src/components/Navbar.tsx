@@ -74,7 +74,7 @@ export default function Navbar() {
         { label: t('menu.about.where'), desc: t('menu.about.whereDesc'), anchor: 'about', to: '/location', icon: MapPin },
         { label: t('menu.about.done'),  desc: t('menu.about.doneDesc'),  anchor: 'about', to: '/works', icon: Award },
         { label: t('menu.about.how'),   desc: t('menu.about.howDesc'),   anchor: 'about', to: '/howwe-work', icon: ClipboardList },
-        { label: t('menu.about.staff'), desc: t('menu.about.staffDesc'), anchor: 'about', to:"/staff",  icon: Users },
+        { label: t('menu.about.staff'), desc: t('menu.about.staffDesc'), anchor: 'about', to: '/staff', icon: Users },
       ],
       card: {
         eyebrow: t('menu.about.cardEyebrow'),
@@ -262,7 +262,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="hidden md:block absolute top-full left-0 right-0 bg-[#e6e8ee]/95 backdrop-blur-xl text-slate-900 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.35)] border-t border-black/5"
+              className="hidden md:block absolute top-full left-0 right-0 bg-white text-slate-900 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.35)] border-t border-slate-500/20"
             >
               <motion.div
                 key={activeMenu}
@@ -291,12 +291,12 @@ export default function Navbar() {
                             className="group w-full flex items-center gap-4 text-start py-2.5 cursor-pointer"
                           >
                             {Icon && (
-                              <span className="w-12 h-12 shrink-0 rounded-xl bg-white shadow-sm flex items-center justify-center text-[rgb(30,50,90)] group-hover:bg-[rgb(30,50,90)] group-hover:text-white transition-colors duration-300">
+                              <span className="w-12 h-12 shrink-0 rounded-xl bg-slate-500/15 flex items-center justify-center text-sky-600 group-hover:bg-sky-600 group-hover:text-white transition-colors duration-300">
                                 <Icon className="w-5 h-5" />
                               </span>
                             )}
                             <span className="flex-1 min-w-0">
-                              <span className="block text-2xl font-semibold leading-tight transition-all duration-300 group-hover:translate-x-1 group-hover:text-[rgb(30,70,160)]">
+                              <span className="block text-2xl font-semibold leading-tight transition-all duration-300 group-hover:translate-x-1 group-hover:text-sky-600">
                                 {item.label}
                               </span>
                               {item.desc && (
@@ -305,7 +305,7 @@ export default function Navbar() {
                                 </span>
                               )}
                             </span>
-                            <ArrowUpRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-[rgb(30,70,160)]" />
+                            <ArrowUpRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-sky-600" />
                           </button>
                         </motion.li>
                       )
@@ -318,7 +318,7 @@ export default function Navbar() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1, duration: 0.3 }}
-                  className="self-start bg-white rounded-xl p-6 shadow-md"
+                  className="self-start bg-white rounded-xl p-6 shadow-md border border-slate-500/25"
                 >
                   <p className="text-xs font-bold uppercase tracking-wider">{current.card.eyebrow}</p>
                   <h4 className="font-serif text-2xl font-bold leading-snug mt-3 mb-6">{current.card.title}</h4>
