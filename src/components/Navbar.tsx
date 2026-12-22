@@ -5,12 +5,22 @@ import {
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import NaveIcons from './navePages/naveIcons/naveIcons.js'
 import LanguageDropdown from './languages/LanguageDropdown'
 
 type MenuKey = 'about' | 'services'
+
+// The theme recolors `bg-white`, so a dark `bg-white` means dark mode is on
+function isDarkTheme(el: HTMLElement | null) {
+  const ctx = document.createElement('canvas').getContext('2d')
+  if (!el || !ctx) return false
+  ctx.fillStyle = getComputedStyle(el).backgroundColor
+  ctx.fillRect(0, 0, 1, 1)
+  const [red, green, blue] = ctx.getImageData(0, 0, 1, 1).data
+  return red + green + blue < 384
+}
 
 type MenuItem = {
   label: string
@@ -27,6 +37,9 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null)
   const [mobileExpanded, setMobileExpanded] = useState<MenuKey | null>(null)
+
+  const [isDark, setIsDark] = useState(false)
+  const probe = useRef<HTMLSpanElement>(null)
 
   const navItems: { label: string; anchor: string; menu?: MenuKey }[] = [
     { label: t('nav.home'),    anchor: 'home'                       },
@@ -47,18 +60,18 @@ export default function Navbar() {
     services: {
       title: t('menu.services.title'),
       items: [
-        { label: t('menu.services.general'),    anchor: 'services' },
-        { label: t('menu.services.cleaning'),   anchor: 'services' },
-        { label: t('menu.services.whitening'),  anchor: 'services' },
-        { label: t('menu.services.implants'),   anchor: 'services' },
-        { label: t('menu.services.ortho'),      anchor: 'services' },
-        { label: t('menu.services.rootCanal'),  anchor: 'services' },
-        { label: t('menu.services.crowns'),     anchor: 'services' },
-        { label: t('menu.services.cosmetic'),   anchor: 'services' },
-        { label: t('menu.services.pediatric'),  anchor: 'services' },
-        { label: t('menu.services.extraction'), anchor: 'services' },
-        { label: t('menu.services.gum'),        anchor: 'services' },
-        { label: t('menu.services.emergency'),  anchor: 'services' },
+        { label: t('menu.services.general'),    anchor: 'services', to: '/services/general' },
+        { label: t('menu.services.cleaning'),   anchor: 'services', to: '/services/cleaning' },
+        { label: t('menu.services.whitening'),  anchor: 'services', to: '/services/whitening' },
+        { label: t('menu.services.implants'),   anchor: 'services', to: '/services/implants' },
+        { label: t('menu.services.ortho'),      anchor: 'services', to: '/services/orthodontics' },
+        { label: t('menu.services.rootCanal'),  anchor: 'services', to: '/services/root-canal' },
+        { label: t('menu.services.crowns'),     anchor: 'services', to: '/services/crowns' },
+        { label: t('menu.services.cosmetic'),   anchor: 'services', to: '/services/cosmetic' },
+        { label: t('menu.services.pediatric'),  anchor: 'services', to: '/services/children' },
+        { label: t('menu.services.extraction'), anchor: 'services', to: '/services/extraction' },
+        { label: t('menu.services.gum'),        anchor: 'services', to: '/services/gum' },
+        { label: t('menu.services.emergency'),  anchor: 'services', to: '/services/emergency' },
       ],
       card: {
         eyebrow: t('menu.services.cardEyebrow'),
@@ -174,6 +187,8 @@ export default function Navbar() {
           : 'bg-transparent border-transparent'
         }`}
       >
+        <span ref={probe} aria-hidden="true" className="absolute w-0 h-0 bg-white" />
+
         {/* Left: logo + phone */}
         <div className="flex-1 flex items-center gap-4">
           <img
@@ -203,7 +218,10 @@ export default function Navbar() {
             <motion.li
               key={anchor}
               onClick={() => handleDesktopItem(anchor)}
-              onMouseEnter={() => setActiveMenu(menu ?? null)}
+              onMouseEnter={() => {
+                setIsDark(isDarkTheme(probe.current))
+                setActiveMenu(menu ?? null)
+              }}
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: 'spring', stiffness: 300, damping: 20 }}
@@ -262,7 +280,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="hidden md:block absolute top-full left-0 right-0 bg-white text-slate-900 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.35)] border-t border-slate-500/20"
+              className={`hidden md:block absolute top-full left-0 right-0 backdrop-blur-xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.35)] border-t ${isDark ? 'bg-[#111827] text-[#f8fafc] border-[#334155]' : 'bg-[#e6e8ee]/95 text-[#0f172a] border-black/5'}`}
             >
               <motion.div
                 key={activeMenu}
@@ -273,7 +291,7 @@ export default function Navbar() {
               >
                 {/* Left: heading + links */}
                 <div>
-                  <h3 className="text-3xl font-semibold tracking-tight">{current.title}</h3>
+                  <h3 className={`text-3xl font-semibold tracking-tight ${isDark ? 'text-[#f8fafc]' : 'text-[#0f172a]'}`}>{current.title}</h3>
                   <div className="w-24 h-px bg-slate-400 mt-5 mb-9" />
 
                   <ul className={`grid gap-x-14 gap-y-1 ${activeMenu === 'services' ? 'grid-cols-2' : 'grid-cols-1 max-w-xl'}`}>
@@ -291,21 +309,21 @@ export default function Navbar() {
                             className="group w-full flex items-center gap-4 text-start py-2.5 cursor-pointer"
                           >
                             {Icon && (
-                              <span className="w-12 h-12 shrink-0 rounded-xl bg-slate-500/15 flex items-center justify-center text-sky-600 group-hover:bg-sky-600 group-hover:text-white transition-colors duration-300">
+                              <span className={`w-12 h-12 shrink-0 rounded-xl flex items-center justify-center group-hover:text-white transition-colors duration-300 ${isDark ? 'bg-[#1f2937] text-[#38bdf8] group-hover:bg-[#0369a1]' : 'bg-[#ffffff] shadow-sm text-[#1e325a] group-hover:bg-[#1e325a]'}`}>
                                 <Icon className="w-5 h-5" />
                               </span>
                             )}
                             <span className="flex-1 min-w-0">
-                              <span className="block text-2xl font-semibold leading-tight transition-all duration-300 group-hover:translate-x-1 group-hover:text-sky-600">
+                              <span className={`block text-2xl font-semibold leading-tight transition-all duration-300 group-hover:translate-x-1 ${isDark ? 'text-[#f8fafc] group-hover:text-[#38bdf8]' : 'text-[#0f172a] group-hover:text-[#1e46a0]'}`}>
                                 {item.label}
                               </span>
                               {item.desc && (
-                                <span className="block text-sm text-slate-500 mt-0.5 group-hover:translate-x-1 transition-transform duration-300">
+                                <span className={`block text-sm mt-0.5 group-hover:translate-x-1 transition-transform duration-300 ${isDark ? 'text-[#a8b3c5]' : 'text-[#64748b]'}`}>
                                   {item.desc}
                                 </span>
                               )}
                             </span>
-                            <ArrowUpRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-sky-600" />
+                            <ArrowUpRight className={`w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 ${isDark ? 'text-[#38bdf8]' : 'text-[#1e46a0]'}`} />
                           </button>
                         </motion.li>
                       )
@@ -318,10 +336,10 @@ export default function Navbar() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1, duration: 0.3 }}
-                  className="self-start bg-white rounded-xl p-6 shadow-md border border-slate-500/25"
+                  className={`self-start rounded-xl p-6 shadow-md ${isDark ? 'bg-[#1f2937]' : 'bg-[#ffffff]'}`}
                 >
-                  <p className="text-xs font-bold uppercase tracking-wider">{current.card.eyebrow}</p>
-                  <h4 className="font-serif text-2xl font-bold leading-snug mt-3 mb-6">{current.card.title}</h4>
+                  <p className={`text-xs font-bold uppercase tracking-wider ${isDark ? 'text-[#f8fafc]' : 'text-[#0f172a]'}`}>{current.card.eyebrow}</p>
+                  <h4 className={`font-serif text-2xl font-bold leading-snug mt-3 mb-6 ${isDark ? 'text-[#f8fafc]' : 'text-[#0f172a]'}`}>{current.card.title}</h4>
 
                   <div className="relative h-52 rounded-lg overflow-hidden bg-gradient-to-br from-sky-300 via-blue-500 to-indigo-700 flex items-center justify-center">
                     <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/20" />

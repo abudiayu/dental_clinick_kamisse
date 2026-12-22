@@ -10,7 +10,7 @@ import Auth from './pages/AdminPages/Auth/Auth'
 import { Error } from './Error/Error'
 import ProtectedRoute from './routes/ProtectedRoute'
 import PublicLayout from './layouts/PublicLayout'
-import Location from './components/NavbarLists/Location';
+import Location from './components/NavbarLists/Location'
 // Footer pages
 import DentalSurgery   from './components/FootersListPage/DentalSurgery'
 import BracesAligner   from './components/FootersListPage/BracesAligner'
@@ -22,9 +22,11 @@ import PatientStories  from './components/FootersListPage/PatientStories'
 import Technology      from './components/FootersListPage/Technology'
 import Careers         from './components/FootersListPage/Careers'
 import TeethWhitening  from './components/FootersListPage/TeethWhitening'
-import Works from './components/NavbarLists/Works';
+import Works from './components/NavbarLists/Works'
 import HowWeWork from './components/NavbarLists/HowWeWork'
 import Staff from './components/NavbarLists/Staff'
+// Service pages (navbar dropdown)
+import { serviceRoutes } from './components/ServiceList/serviceRoutes'
 
 function Home() {
   return (
@@ -41,8 +43,8 @@ export default function App() {
       {/* ── Public pages — Navbar always shown ── */}
       <Route element={<PublicLayout />}>
         <Route index element={<Home />} />
-        <Route path="booking"        element={<Booking />} />
-        <Route path="queue"          element={<Queue />} />
+        <Route path="booking"         element={<Booking />} />
+        <Route path="queue"           element={<Queue />} />
         <Route path="dental-surgery"  element={<DentalSurgery />} />
         <Route path="braces-aligners" element={<BracesAligner />} />
         <Route path="smile-design"    element={<SmileDesign />} />
@@ -53,10 +55,15 @@ export default function App() {
         <Route path="technology"      element={<Technology />} />
         <Route path="careers"         element={<Careers />} />
         <Route path="teeth-whitening" element={<TeethWhitening />} />
-        <Route path="/location"         element={<Location />} />
-        <Route path="/works"           element={<Works />} />
-        <Route path="/howwe-work"       element={<HowWeWork />} />
-        <Route path='/staff'            element={<Staff/>}/>
+        <Route path="/location"       element={<Location />} />
+        <Route path="/works"          element={<Works />} />
+        <Route path="/howwe-work"     element={<HowWeWork />} />
+        <Route path="/staff"          element={<Staff />} />
+
+        {/* ── Service pages: /services/... ── */}
+        {serviceRoutes.map(({ path, Page }) => (
+          <Route key={path} path={path} element={<Page />} />
+        ))}
       </Route>
 
       {/* ── Auth — no navbar ── */}
