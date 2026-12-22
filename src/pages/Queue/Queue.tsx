@@ -1,8 +1,17 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { motion } from 'motion/react'
-import { Clock, CheckCircle, Loader, User } from 'lucide-react'
+import { Clock, CheckCircle, Loader, User, FlaskConical } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { queueApi, type QueuePatient } from '../../lib/api'
+
+function DemoBanner() {
+  return (
+    <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-700 mb-6">
+      <FlaskConical className="w-3.5 h-3.5 shrink-0" />
+      <span>Demo mode: bookings are not sent to the clinic.</span>
+    </div>
+  )
+}
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 
@@ -114,6 +123,8 @@ export default function Queue() {
               {t('queue.subtitle')}
             </p>
           </div>
+
+          <DemoBanner />
 
           {/* Loading state */}
           {loading && (

@@ -1,11 +1,20 @@
 import { useState, type ReactNode } from 'react'
 import { motion } from 'motion/react'
 import { useNavigate } from 'react-router-dom'
-import { User, Phone, Mail, Calendar, MessageSquare, Stethoscope, ArrowUpRight, Loader } from 'lucide-react'
+import { User, Phone, Mail, Calendar, MessageSquare, Stethoscope, ArrowUpRight, Loader, FlaskConical } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { bookingApi } from '../../lib/api'
 import './Booking.css'
+
+function DemoBanner() {
+  return (
+    <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-700 mb-4">
+      <FlaskConical className="w-3.5 h-3.5 shrink-0" />
+      <span>Demo mode: bookings are not sent to the clinic.</span>
+    </div>
+  )
+}
 
 const inputClass = 'bg-transparent w-full min-w-0 text-[#202B4D] text-sm outline-none placeholder:text-[#5E6470]/50'
 
@@ -121,7 +130,9 @@ export default function Booking() {
 
           {/* Form card */}
           <div className="booking-card bg-white rounded-[2rem] p-6 md:p-10 shadow-[0_20px_60px_rgba(30,50,90,0.15)]">
-            <div className="mb-8 h-2 overflow-hidden rounded-full bg-[#e2e8f0]" aria-hidden="true">
+            <DemoBanner />
+
+          <div className="mb-8 h-2 overflow-hidden rounded-full bg-[#e2e8f0]" aria-hidden="true">
               <div className="h-full rounded-full bg-gradient-to-r from-[#38bdf8] to-[#4f46e5] transition-all duration-500" style={{ width: `${progress}%` }} />
             </div>
 

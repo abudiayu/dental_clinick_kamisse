@@ -1,6 +1,6 @@
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import {
-  Check, Clock, Phone, CalendarDays, ChevronLeft, ChevronRight, ChevronDown,
+  Check, Clock, CalendarDays, ChevronLeft, ChevronRight, ChevronDown,
   ArrowUpRight, Sparkles, Siren,
 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'

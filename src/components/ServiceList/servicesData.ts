@@ -114,7 +114,7 @@ export type ServiceSlug = keyof typeof services
 // ───────── PHOTOS: direct live URLs ─────────
 // You can either add a `stepImages` array directly inside each service above,
 // or keep a fallback helper like this:
-export const stepImage = (slug: ServiceSlug, step: number) => services[slug].image
+export const stepImage = (slug: ServiceSlug, _step: number) => services[slug].image
 
 // ───────── REAL RESULTS: add only your own patients, with their written permission ─────────
 export type Case = { title: string; detail: string; doctor: string; before: string; after: string; quote?: string }
